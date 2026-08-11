@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -79,22 +80,48 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Hair by Makanye — Bespoke African Hair Artistry, Nairobi" },
-      { name: "description", content: "Braiding, locs, twists and natural hair styling, crafted in Nairobi. Book your chair with Makanye." },
+      {
+        name: "description",
+        content:
+          "Braiding, locs, twists and natural hair styling, crafted in Nairobi. Book your chair with Makanye.",
+      },
       { name: "author", content: "Hair by Makanye" },
       { property: "og:title", content: "Hair by Makanye — Bespoke African Hair Artistry, Nairobi" },
-      { property: "og:description", content: "Braiding, locs, twists and natural hair styling, crafted in Nairobi. Book your chair with Makanye." },
+      {
+        property: "og:description",
+        content:
+          "Braiding, locs, twists and natural hair styling, crafted in Nairobi. Book your chair with Makanye.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Hair by Makanye — Bespoke African Hair Artistry, Nairobi" },
-      { name: "twitter:description", content: "Braiding, locs, twists and natural hair styling, crafted in Nairobi. Book your chair with Makanye." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8c125b56-afde-413b-aa34-82c72025f581/id-preview-008160f4--75d2b6cb-8944-4a1b-a8f7-52400e97f59d.lovable.app-1781030816611.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8c125b56-afde-413b-aa34-82c72025f581/id-preview-008160f4--75d2b6cb-8944-4a1b-a8f7-52400e97f59d.lovable.app-1781030816611.png" },
+      {
+        name: "twitter:title",
+        content: "Hair by Makanye — Bespoke African Hair Artistry, Nairobi",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Braiding, locs, twists and natural hair styling, crafted in Nairobi. Book your chair with Makanye.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8c125b56-afde-413b-aa34-82c72025f581/id-preview-008160f4--75d2b6cb-8944-4a1b-a8f7-52400e97f59d.lovable.app-1781030816611.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8c125b56-afde-413b-aa34-82c72025f581/id-preview-008160f4--75d2b6cb-8944-4a1b-a8f7-52400e97f59d.lovable.app-1781030816611.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -102,7 +129,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
-
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
@@ -112,6 +138,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <Analytics />
         <Scripts />
       </body>
     </html>
